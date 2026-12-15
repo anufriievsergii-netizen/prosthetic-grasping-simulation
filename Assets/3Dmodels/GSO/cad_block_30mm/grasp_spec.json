@@ -1,0 +1,13 @@
+{
+  "name": "cad_block_30mm",
+  "source": "cad",
+  "cad_file": "block_30mm.stl",
+  "colour": "green",
+  "category": "small_cube",
+  "grasps": [
+    {
+      "name": "tripod[nops]",
+      "approach": "top"
+    }
+  ]
+}

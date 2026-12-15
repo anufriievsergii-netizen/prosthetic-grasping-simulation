@@ -1,0 +1,13 @@
+{
+  "name": "cad_cylinder_55mm",
+  "source": "cad",
+  "cad_file": "cylinder_55mm.stl",
+  "colour": "green",
+  "category": "big_cylinder",
+  "grasps": [
+    {
+      "name": "power_disk[nops]",
+      "approach": "top"
+    }
+  ]
+}

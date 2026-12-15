@@ -8,7 +8,8 @@
     "grasps: the grasp parallelepipeds. name: the grasp type and its tags, as in the YCB prefabs (e.g. large_diameter[left][susd]).",
     "approach: where the camera comes from, in the frame of the upright object: top, bottom, left (-z), right (+z), front (-x), back (+x).",
     "Optional: height (0..1, where along the object height a side grasp is placed, default 0.5), offset ([x, y, z] meters added to the grasp position),",
-    "size ([x, y, z] meters, the parallelepiped size: x is aligned with the hand palm width, z with the approach direction), local_surface (top and bottom grasps: true keeps the surface the approach line reaches even when it is more than 1 cm below the highest part of the object, e.g. a handle lower than the rest)."
+    "size ([x, y, z] meters, the parallelepiped size: x is aligned with the hand palm width, z with the approach direction), local_surface (top and bottom grasps: true keeps the surface the approach line reaches even when it is more than 1 cm below the highest part of the object, e.g. a handle lower than the rest).",
+    "Size-sweep pilot (CAD, source cad): rounded blocks and cylinders (diameter = height), <= 30 mm Pinch 3 Digit from the top, >= 45 mm Power; colours spread over both labels. cad_file: the STL from CATIA (not in the repository), imported by import_cad.py."
   ],
   "objects": [
     {
@@ -396,6 +397,136 @@
       "category": "dish",
       "grasps": [
         {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_15mm",
+      "source": "cad",
+      "cad_file": "block_15mm.stl",
+      "colour": "red",
+      "category": "small_cube",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_20mm",
+      "source": "cad",
+      "cad_file": "block_20mm.stl",
+      "colour": "wood",
+      "category": "small_cube",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_25mm",
+      "source": "cad",
+      "cad_file": "block_25mm.stl",
+      "colour": "blue",
+      "category": "small_cube",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_30mm",
+      "source": "cad",
+      "cad_file": "block_30mm.stl",
+      "colour": "green",
+      "category": "small_cube",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_45mm",
+      "source": "cad",
+      "cad_file": "block_45mm.stl",
+      "colour": "green",
+      "category": "big_cube",
+      "grasps": [
+        {"name": "power_sphere[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_55mm",
+      "source": "cad",
+      "cad_file": "block_55mm.stl",
+      "colour": "wood",
+      "category": "big_cube",
+      "grasps": [
+        {"name": "power_sphere[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_block_70mm",
+      "source": "cad",
+      "cad_file": "block_70mm.stl",
+      "colour": "blue",
+      "category": "big_cube",
+      "grasps": [
+        {"name": "power_sphere[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_cylinder_15mm",
+      "source": "cad",
+      "cad_file": "cylinder_15mm.stl",
+      "colour": "wood",
+      "category": "small_cylinder",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_cylinder_20mm",
+      "source": "cad",
+      "cad_file": "cylinder_20mm.stl",
+      "colour": "blue",
+      "category": "small_cylinder",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_cylinder_30mm",
+      "source": "cad",
+      "cad_file": "cylinder_30mm.stl",
+      "colour": "red",
+      "category": "small_cylinder",
+      "grasps": [
+        {"name": "tripod[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_cylinder_45mm",
+      "source": "cad",
+      "cad_file": "cylinder_45mm.stl",
+      "colour": "red",
+      "category": "big_cylinder",
+      "grasps": [
+        {"name": "power_disk[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_cylinder_55mm",
+      "source": "cad",
+      "cad_file": "cylinder_55mm.stl",
+      "colour": "green",
+      "category": "big_cylinder",
+      "grasps": [
+        {"name": "power_disk[nops]", "approach": "top"}
+      ]
+    },
+    {
+      "name": "cad_cylinder_70mm",
+      "source": "cad",
+      "cad_file": "cylinder_70mm.stl",
+      "colour": "wood",
+      "category": "big_cylinder",
+      "grasps": [
+        {"name": "power_disk[nops]", "approach": "top"}
       ]
     }
   ]

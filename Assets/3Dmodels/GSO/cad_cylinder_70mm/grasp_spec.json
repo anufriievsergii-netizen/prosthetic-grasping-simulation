@@ -1,0 +1,13 @@
+{
+  "name": "cad_cylinder_70mm",
+  "source": "cad",
+  "cad_file": "cylinder_70mm.stl",
+  "colour": "wood",
+  "category": "big_cylinder",
+  "grasps": [
+    {
+      "name": "power_disk[nops]",
+      "approach": "top"
+    }
+  ]
+}

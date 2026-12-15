@@ -139,6 +139,66 @@ public static class GsoPrefabBuilder
     }
 
     /// <summary>
+    /// Build only the CAD parts (objects named cad_*, imported by python_scripts/GSO/import_cad.py),
+    /// leaving the other prefabs untouched
+    /// </summary>
+    [MenuItem("Tools/Grasp Objects/Build CAD Prefabs")]
+    public static void BuildCad()
+    {
+        AssetDatabase.Refresh();
+        List<string> built = new List<string>();
+        List<string> failed = new List<string>();
+        foreach (string dir in Directory.GetDirectories(MODELS_DIR, "cad_*"))
+        {
+            string specPath = Path.Combine(dir, "grasp_spec.json").Replace('\\', '/');
+            try
+            {
+                built.Add(Build(specPath));
+            }
+            catch (Exception e)
+            {
+                failed.Add(specPath + ": " + e.Message);
+                Debug.LogException(e);
+            }
+        }
+        Debug.Log("[GSO] Built " + built.Count + " CAD prefabs in " + PREFABS_DIR +
+                  (failed.Count > 0 ? ", failed: " + failed.Count + "\n" + string.Join("\n", failed) : ""));
+    }
+
+    /// <summary>
+    /// Batch mode: build only the named objects, leaving the other prefabs untouched, e.g.
+    ///   Unity.exe -batchmode -quit -projectPath . -executeMethod GsoPrefabBuilder.BuildFromCommandLine
+    ///             -gsoNames cad_block_20mm,cad_block_70mm -logFile build.log
+    /// Exits with code 1 if an object is missing or fails to build.
+    /// </summary>
+    public static void BuildFromCommandLine()
+    {
+        string[] args = Environment.GetCommandLineArgs();
+        int at = Array.IndexOf(args, "-gsoNames");
+        if (at < 0 || at + 1 >= args.Length)
+            throw new Exception("Pass the objects to build with -gsoNames name1,name2");
+        AssetDatabase.Refresh();
+        int failed = 0;
+        foreach (string name in args[at + 1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            string specPath = MODELS_DIR + "/" + name + "/grasp_spec.json";
+            try
+            {
+                if (!File.Exists(specPath))
+                    throw new Exception("no " + specPath);
+                Debug.Log("[GSO] Built " + Build(specPath));
+            }
+            catch (Exception e)
+            {
+                failed++;
+                Debug.LogError("[GSO] Failed " + name + ": " + e.Message);
+            }
+        }
+        if (Application.isBatchMode)
+            EditorApplication.Exit(failed > 0 ? 1 : 0);
+    }
+
+    /// <summary>
     /// Build the prefab of one object, given the path of its grasp_spec.json.
     /// Returns the prefab path
     /// </summary>

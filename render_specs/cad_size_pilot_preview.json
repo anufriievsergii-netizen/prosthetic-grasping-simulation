@@ -1,0 +1,27 @@
+{
+  "name": "cad_size_pilot_preview",
+  "description": "Preview of the CAD size-sweep pilot: rounded blocks 15-70 mm and cylinders 15-70 mm (CATIA), <= 30 mm Pinch 3 Digit from the top, >= 45 mm Power; colours spread over both labels (13 objects, 13 pairs). 2 sequences per pair to check the grasp boxes.",
+  "prefabs": [
+    "cad_block_15mm",
+    "cad_block_20mm",
+    "cad_block_25mm",
+    "cad_block_30mm",
+    "cad_block_45mm",
+    "cad_block_55mm",
+    "cad_block_70mm",
+    "cad_cylinder_15mm",
+    "cad_cylinder_20mm",
+    "cad_cylinder_30mm",
+    "cad_cylinder_45mm",
+    "cad_cylinder_55mm",
+    "cad_cylinder_70mm"
+  ],
+  "preshapes": [],
+  "per_grasp": 2,
+  "seed": 20261215,
+  "resolution": [
+    640,
+    480
+  ],
+  "expected_pairs": 13
+}

@@ -1,0 +1,13 @@
+{
+  "name": "cad_cylinder_20mm",
+  "source": "cad",
+  "cad_file": "cylinder_20mm.stl",
+  "colour": "blue",
+  "category": "small_cylinder",
+  "grasps": [
+    {
+      "name": "tripod[nops]",
+      "approach": "top"
+    }
+  ]
+}

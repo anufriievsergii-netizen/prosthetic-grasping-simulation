@@ -1,0 +1,13 @@
+{
+  "name": "cad_block_70mm",
+  "source": "cad",
+  "cad_file": "block_70mm.stl",
+  "colour": "blue",
+  "category": "big_cube",
+  "grasps": [
+    {
+      "name": "power_sphere[nops]",
+      "approach": "top"
+    }
+  ]
+}

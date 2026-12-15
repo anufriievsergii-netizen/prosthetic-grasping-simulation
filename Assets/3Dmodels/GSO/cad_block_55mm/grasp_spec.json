@@ -1,0 +1,13 @@
+{
+  "name": "cad_block_55mm",
+  "source": "cad",
+  "cad_file": "block_55mm.stl",
+  "colour": "wood",
+  "category": "big_cube",
+  "grasps": [
+    {
+      "name": "power_sphere[nops]",
+      "approach": "top"
+    }
+  ]
+}
