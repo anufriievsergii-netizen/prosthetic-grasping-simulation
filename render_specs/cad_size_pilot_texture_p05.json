@@ -1,0 +1,28 @@
+{
+  "name": "cad_size_pilot_texture_p05",
+  "description": "Texture randomisation variant of render_specs/cad_size_pilot.json (CAD size-sweep pilot): the object texture replaced by a random plain colour in half of the sequences. Same prefabs, seed and per_grasp, so the sequences match the cad_size_pilot run apart from the texture (as step1_batch1_texture_p05 for step1_batch1).",
+  "prefabs": [
+    "cad_block_15mm",
+    "cad_block_20mm",
+    "cad_block_25mm",
+    "cad_block_30mm",
+    "cad_block_45mm",
+    "cad_block_55mm",
+    "cad_block_70mm",
+    "cad_cylinder_15mm",
+    "cad_cylinder_20mm",
+    "cad_cylinder_30mm",
+    "cad_cylinder_45mm",
+    "cad_cylinder_55mm",
+    "cad_cylinder_70mm"
+  ],
+  "preshapes": [],
+  "per_grasp": 50,
+  "seed": 20261216,
+  "resolution": [
+    640,
+    480
+  ],
+  "expected_pairs": 13,
+  "object_material_prob": 0.5
+}
