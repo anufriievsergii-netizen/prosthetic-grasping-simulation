@@ -1,7 +1,11 @@
 {
   "name": "cad_cylinder_45mm",
   "source": "cad",
-  "cad_file": "cylinder_45mm.stl",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 45,
+    "fillet": 0.08
+  },
   "colour": "red",
   "category": "big_cylinder",
   "grasps": [

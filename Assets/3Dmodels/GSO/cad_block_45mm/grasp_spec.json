@@ -1,7 +1,11 @@
 {
   "name": "cad_block_45mm",
   "source": "cad",
-  "cad_file": "block_45mm.stl",
+  "shape": {
+    "type": "block",
+    "size_mm": 45,
+    "fillet": 0.08
+  },
   "colour": "green",
   "category": "big_cube",
   "grasps": [

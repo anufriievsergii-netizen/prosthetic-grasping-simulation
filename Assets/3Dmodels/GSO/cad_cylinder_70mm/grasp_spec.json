@@ -1,7 +1,11 @@
 {
   "name": "cad_cylinder_70mm",
   "source": "cad",
-  "cad_file": "cylinder_70mm.stl",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 70,
+    "fillet": 0.08
+  },
   "colour": "wood",
   "category": "big_cylinder",
   "grasps": [

@@ -402,7 +402,7 @@
     {
       "name": "cad_block_15mm",
       "source": "cad",
-      "cad_file": "block_15mm.stl",
+      "shape": {"type": "block", "size_mm": 15, "fillet": 0.08},
       "colour": "red",
       "category": "small_cube",
       "grasps": [
@@ -412,7 +412,7 @@
     {
       "name": "cad_block_20mm",
       "source": "cad",
-      "cad_file": "block_20mm.stl",
+      "shape": {"type": "block", "size_mm": 20, "fillet": 0.08},
       "colour": "wood",
       "category": "small_cube",
       "grasps": [
@@ -422,7 +422,7 @@
     {
       "name": "cad_block_25mm",
       "source": "cad",
-      "cad_file": "block_25mm.stl",
+      "shape": {"type": "block", "size_mm": 25, "fillet": 0.08},
       "colour": "blue",
       "category": "small_cube",
       "grasps": [
@@ -432,7 +432,7 @@
     {
       "name": "cad_block_30mm",
       "source": "cad",
-      "cad_file": "block_30mm.stl",
+      "shape": {"type": "block", "size_mm": 30, "fillet": 0.08},
       "colour": "green",
       "category": "small_cube",
       "grasps": [
@@ -442,7 +442,7 @@
     {
       "name": "cad_block_45mm",
       "source": "cad",
-      "cad_file": "block_45mm.stl",
+      "shape": {"type": "block", "size_mm": 45, "fillet": 0.08},
       "colour": "green",
       "category": "big_cube",
       "grasps": [
@@ -452,7 +452,7 @@
     {
       "name": "cad_block_55mm",
       "source": "cad",
-      "cad_file": "block_55mm.stl",
+      "shape": {"type": "block", "size_mm": 55, "fillet": 0.08},
       "colour": "wood",
       "category": "big_cube",
       "grasps": [
@@ -462,7 +462,7 @@
     {
       "name": "cad_block_70mm",
       "source": "cad",
-      "cad_file": "block_70mm.stl",
+      "shape": {"type": "block", "size_mm": 70, "fillet": 0.08},
       "colour": "blue",
       "category": "big_cube",
       "grasps": [
@@ -472,7 +472,7 @@
     {
       "name": "cad_cylinder_15mm",
       "source": "cad",
-      "cad_file": "cylinder_15mm.stl",
+      "shape": {"type": "cylinder", "size_mm": 15, "fillet": 0.08},
       "colour": "wood",
       "category": "small_cylinder",
       "grasps": [
@@ -482,7 +482,7 @@
     {
       "name": "cad_cylinder_20mm",
       "source": "cad",
-      "cad_file": "cylinder_20mm.stl",
+      "shape": {"type": "cylinder", "size_mm": 20, "fillet": 0.08},
       "colour": "blue",
       "category": "small_cylinder",
       "grasps": [
@@ -492,7 +492,7 @@
     {
       "name": "cad_cylinder_30mm",
       "source": "cad",
-      "cad_file": "cylinder_30mm.stl",
+      "shape": {"type": "cylinder", "size_mm": 30, "fillet": 0.08},
       "colour": "red",
       "category": "small_cylinder",
       "grasps": [
@@ -502,7 +502,7 @@
     {
       "name": "cad_cylinder_45mm",
       "source": "cad",
-      "cad_file": "cylinder_45mm.stl",
+      "shape": {"type": "cylinder", "size_mm": 45, "fillet": 0.08},
       "colour": "red",
       "category": "big_cylinder",
       "grasps": [
@@ -512,7 +512,7 @@
     {
       "name": "cad_cylinder_55mm",
       "source": "cad",
-      "cad_file": "cylinder_55mm.stl",
+      "shape": {"type": "cylinder", "size_mm": 55, "fillet": 0.08},
       "colour": "green",
       "category": "big_cylinder",
       "grasps": [
@@ -522,7 +522,7 @@
     {
       "name": "cad_cylinder_70mm",
       "source": "cad",
-      "cad_file": "cylinder_70mm.stl",
+      "shape": {"type": "cylinder", "size_mm": 70, "fillet": 0.08},
       "colour": "wood",
       "category": "big_cylinder",
       "grasps": [

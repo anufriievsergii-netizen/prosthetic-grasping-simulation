@@ -1,7 +1,11 @@
 {
   "name": "cad_block_15mm",
   "source": "cad",
-  "cad_file": "block_15mm.stl",
+  "shape": {
+    "type": "block",
+    "size_mm": 15,
+    "fillet": 0.08
+  },
   "colour": "red",
   "category": "small_cube",
   "grasps": [

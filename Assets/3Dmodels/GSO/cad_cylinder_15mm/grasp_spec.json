@@ -1,7 +1,11 @@
 {
   "name": "cad_cylinder_15mm",
   "source": "cad",
-  "cad_file": "cylinder_15mm.stl",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 15,
+    "fillet": 0.08
+  },
   "colour": "wood",
   "category": "small_cylinder",
   "grasps": [

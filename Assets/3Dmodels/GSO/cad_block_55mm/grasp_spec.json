@@ -1,7 +1,11 @@
 {
   "name": "cad_block_55mm",
   "source": "cad",
-  "cad_file": "block_55mm.stl",
+  "shape": {
+    "type": "block",
+    "size_mm": 55,
+    "fillet": 0.08
+  },
   "colour": "wood",
   "category": "big_cube",
   "grasps": [

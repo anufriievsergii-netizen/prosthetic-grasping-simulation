@@ -37,6 +37,10 @@ public static class GsoPrefabBuilder
     // this below its outermost part, the outermost part is used (e.g. a mug, where
     // the line would reach its bottom instead of its rim)
     const float MAX_DEPTH_TOP_GRASP = 0.01f;
+    // For top and bottom grasps, horizontal sides of the object closer than this
+    // count as equal, and the palm width then goes along x: otherwise mesh noise
+    // decides on symmetric parts (a cube, a cylinder), turning the grasp by 90°
+    const float EQUAL_SIDES = 0.0001f;
 
     [Serializable]
     class GraspEntry
@@ -440,7 +444,7 @@ public static class GsoPrefabBuilder
         if (sideGrasp)
             right = Vector3.down;
         else
-            right = bounds.size.x >= bounds.size.z ? Vector3.right : Vector3.forward;
+            right = bounds.size.x >= bounds.size.z - EQUAL_SIDES ? Vector3.right : Vector3.forward;
         Vector3 up = Vector3.Cross(forward, right);
 
         Vector3 size;

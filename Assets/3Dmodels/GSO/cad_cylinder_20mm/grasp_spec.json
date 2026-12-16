@@ -1,7 +1,11 @@
 {
   "name": "cad_cylinder_20mm",
   "source": "cad",
-  "cad_file": "cylinder_20mm.stl",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 20,
+    "fillet": 0.08
+  },
   "colour": "blue",
   "category": "small_cylinder",
   "grasps": [

@@ -1,7 +1,11 @@
 {
   "name": "cad_block_70mm",
   "source": "cad",
-  "cad_file": "block_70mm.stl",
+  "shape": {
+    "type": "block",
+    "size_mm": 70,
+    "fillet": 0.08
+  },
   "colour": "blue",
   "category": "big_cube",
   "grasps": [
