@@ -1,0 +1,17 @@
+{
+  "name": "cad_cylinder_30mm",
+  "source": "cad",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 30,
+    "fillet": 0.08
+  },
+  "colour": "red",
+  "category": "small_cylinder",
+  "grasps": [
+    {
+      "name": "tripod[nops]",
+      "approach": "top"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cad_cylinder_15mm",
+  "source": "cad",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 15,
+    "fillet": 0.08
+  },
+  "colour": "wood",
+  "category": "small_cylinder",
+  "grasps": [
+    {
+      "name": "tripod[nops]",
+      "approach": "top"
+    }
+  ]
+}

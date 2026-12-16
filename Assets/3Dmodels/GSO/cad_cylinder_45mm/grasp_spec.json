@@ -1,0 +1,17 @@
+{
+  "name": "cad_cylinder_45mm",
+  "source": "cad",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 45,
+    "fillet": 0.08
+  },
+  "colour": "red",
+  "category": "big_cylinder",
+  "grasps": [
+    {
+      "name": "power_disk[nops]",
+      "approach": "top"
+    }
+  ]
+}

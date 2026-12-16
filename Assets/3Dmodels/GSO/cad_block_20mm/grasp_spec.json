@@ -1,0 +1,17 @@
+{
+  "name": "cad_block_20mm",
+  "source": "cad",
+  "shape": {
+    "type": "block",
+    "size_mm": 20,
+    "fillet": 0.08
+  },
+  "colour": "wood",
+  "category": "small_cube",
+  "grasps": [
+    {
+      "name": "tripod[nops]",
+      "approach": "top"
+    }
+  ]
+}

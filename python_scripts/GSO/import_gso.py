@@ -25,6 +25,9 @@
 # "source": "ycb" (the name is the YCB id, e.g. 043_phillips_screwdriver). They are downloaded from the YCB
 # benchmark's google_16k meshes, which have the same layout, and built by the same prefab builder. YCB objects
 # are under CC BY 4.0 as well (http://www.ycbbenchmarks.com).
+#
+# CAD parts made for this project are listed with "source": "cad" and built by import_cad.py, from their CadQuery
+# "shape" or their STL file (same layout, same prefab builder); download only updates their grasp_spec.json.
 
 import argparse
 import json
@@ -100,8 +103,8 @@ def validate_object(obj):
     # Without automatic grasps, the grasp parallelepipeds are added by hand in the prefab
     if obj.get('auto_grasps', True) and not obj.get('grasps'):
         errors.append('no grasps (use manual grasps to add them by hand in the prefab)')
-    if obj.get('source', 'gso') not in ('gso', 'ycb'):
-        errors.append('source must be gso or ycb')
+    if obj.get('source', 'gso') not in ('gso', 'ycb', 'cad'):
+        errors.append('source must be gso, ycb or cad')
     if obj.get('farthest_to') not in (None, 'left', 'right', 'front', 'back'):
         errors.append('farthest_to must be one of left, right, front, back')
     for grasp in obj.get('grasps', []):
@@ -350,6 +353,14 @@ def cmd_download(args):
     for i, obj in enumerate(selected):
         mesh_path = os.path.join(MODELS_DIR, obj['name'], 'google_16k', 'textured.obj')
         prefix = '[{}/{}] {}'.format(i + 1, len(selected), obj['name'])
+        if obj.get('source') == 'cad':
+            # CAD parts are built by import_cad.py, not downloaded
+            if os.path.isfile(mesh_path):
+                write_grasp_spec(obj)
+                print(prefix + ': CAD part, grasp_spec.json updated')
+            else:
+                print(prefix + ': CAD part, not imported yet: run import_cad.py')
+            continue
         if os.path.isfile(mesh_path) and not args.force:
             # The grasps may have been changed in the manifest
             write_grasp_spec(obj)

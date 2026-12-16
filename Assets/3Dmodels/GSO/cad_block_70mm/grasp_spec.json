@@ -1,0 +1,17 @@
+{
+  "name": "cad_block_70mm",
+  "source": "cad",
+  "shape": {
+    "type": "block",
+    "size_mm": 70,
+    "fillet": 0.08
+  },
+  "colour": "blue",
+  "category": "big_cube",
+  "grasps": [
+    {
+      "name": "power_sphere[nops]",
+      "approach": "top"
+    }
+  ]
+}

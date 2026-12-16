@@ -37,6 +37,10 @@ public static class GsoPrefabBuilder
     // this below its outermost part, the outermost part is used (e.g. a mug, where
     // the line would reach its bottom instead of its rim)
     const float MAX_DEPTH_TOP_GRASP = 0.01f;
+    // For top and bottom grasps, horizontal sides of the object closer than this
+    // count as equal, and the palm width then goes along x: otherwise mesh noise
+    // decides on symmetric parts (a cube, a cylinder), turning the grasp by 90°
+    const float EQUAL_SIDES = 0.0001f;
 
     [Serializable]
     class GraspEntry
@@ -136,6 +140,66 @@ public static class GsoPrefabBuilder
         }
         Debug.Log("[GSO] Built " + built.Count + " prefabs in " + PREFABS_DIR +
                   (failed.Count > 0 ? ", failed: " + failed.Count + "\n" + string.Join("\n", failed) : ""));
+    }
+
+    /// <summary>
+    /// Build only the CAD parts (objects named cad_*, imported by python_scripts/GSO/import_cad.py),
+    /// leaving the other prefabs untouched
+    /// </summary>
+    [MenuItem("Tools/Grasp Objects/Build CAD Prefabs")]
+    public static void BuildCad()
+    {
+        AssetDatabase.Refresh();
+        List<string> built = new List<string>();
+        List<string> failed = new List<string>();
+        foreach (string dir in Directory.GetDirectories(MODELS_DIR, "cad_*"))
+        {
+            string specPath = Path.Combine(dir, "grasp_spec.json").Replace('\\', '/');
+            try
+            {
+                built.Add(Build(specPath));
+            }
+            catch (Exception e)
+            {
+                failed.Add(specPath + ": " + e.Message);
+                Debug.LogException(e);
+            }
+        }
+        Debug.Log("[GSO] Built " + built.Count + " CAD prefabs in " + PREFABS_DIR +
+                  (failed.Count > 0 ? ", failed: " + failed.Count + "\n" + string.Join("\n", failed) : ""));
+    }
+
+    /// <summary>
+    /// Batch mode: build only the named objects, leaving the other prefabs untouched, e.g.
+    ///   Unity.exe -batchmode -quit -projectPath . -executeMethod GsoPrefabBuilder.BuildFromCommandLine
+    ///             -gsoNames cad_block_20mm,cad_block_70mm -logFile build.log
+    /// Exits with code 1 if an object is missing or fails to build.
+    /// </summary>
+    public static void BuildFromCommandLine()
+    {
+        string[] args = Environment.GetCommandLineArgs();
+        int at = Array.IndexOf(args, "-gsoNames");
+        if (at < 0 || at + 1 >= args.Length)
+            throw new Exception("Pass the objects to build with -gsoNames name1,name2");
+        AssetDatabase.Refresh();
+        int failed = 0;
+        foreach (string name in args[at + 1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            string specPath = MODELS_DIR + "/" + name + "/grasp_spec.json";
+            try
+            {
+                if (!File.Exists(specPath))
+                    throw new Exception("no " + specPath);
+                Debug.Log("[GSO] Built " + Build(specPath));
+            }
+            catch (Exception e)
+            {
+                failed++;
+                Debug.LogError("[GSO] Failed " + name + ": " + e.Message);
+            }
+        }
+        if (Application.isBatchMode)
+            EditorApplication.Exit(failed > 0 ? 1 : 0);
     }
 
     /// <summary>
@@ -380,7 +444,7 @@ public static class GsoPrefabBuilder
         if (sideGrasp)
             right = Vector3.down;
         else
-            right = bounds.size.x >= bounds.size.z ? Vector3.right : Vector3.forward;
+            right = bounds.size.x >= bounds.size.z - EQUAL_SIDES ? Vector3.right : Vector3.forward;
         Vector3 up = Vector3.Cross(forward, right);
 
         Vector3 size;

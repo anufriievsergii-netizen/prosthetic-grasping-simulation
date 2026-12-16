@@ -1,0 +1,17 @@
+{
+  "name": "cad_cylinder_55mm",
+  "source": "cad",
+  "shape": {
+    "type": "cylinder",
+    "size_mm": 55,
+    "fillet": 0.08
+  },
+  "colour": "green",
+  "category": "big_cylinder",
+  "grasps": [
+    {
+      "name": "power_disk[nops]",
+      "approach": "top"
+    }
+  ]
+}
